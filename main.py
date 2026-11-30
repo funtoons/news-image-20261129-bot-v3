@@ -150,7 +150,7 @@ class Font:
             if f & 2:
                 d = data[fp]
                 fp += 1
-                x += d if not (f & 16) else -d
+                x += d if (f & 16) else -d
             elif not (f & 16):
                 x += _i16(data, fp)
                 fp += 2
@@ -161,7 +161,7 @@ class Font:
             if f & 4:
                 d = data[fp]
                 fp += 1
-                y += d if not (f & 32) else -d
+                y += d if (f & 32) else -d
             elif not (f & 32):
                 y += _i16(data, fp)
                 fp += 2
@@ -480,6 +480,19 @@ def draw_wrapped(cv, font, size, x, y, s, color, max_w, leading=None):
     return len(lines)
 
 
+def draw_wrapped_max(cv, font, size, x, y, s, color, max_w, max_lines, leading=None):
+    """Wrap to at most max_lines; truncate the last line with an ellipsis."""
+    if leading is None:
+        leading = int(size * 1.25)
+    lines = wrap_text(font, size, s, max_w)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = fit_one_line(font, size, lines[-1], max_w)
+    for i, ln in enumerate(lines):
+        draw_text(cv, font, size, x, y + i * leading, ln, color)
+    return len(lines)
+
+
 # ---------------------------------------------------------------- colours
 INK = (20, 20, 20)
 PAPER = (247, 243, 232)
@@ -559,177 +572,173 @@ def scene_gaza(cv, x, y, w, h):
 
 def scene_myanmar(cv, x, y, w, h):
     cv.rect(x, y, w, h, (60, 45, 55))                     # dusk sky
-    cv.circle(x + 260, y + 18, 12, (255, 200, 100))       # low sun
-    cv.rect(x, y + h - 30, w, 30, (40, 32, 30))
+    cv.circle(x + w - 16, y + 9, 7, (255, 200, 100))      # low sun
+    cv.rect(x, y + 32, w, 10, (40, 32, 30))               # ground
     for i in range(4):                                     # village roofs
-        bx = x + 14 + i * 68
-        cv.rect(bx, y + h - 52, 52, 24, (120, 90, 60))
-        cv.poly([(bx - 4, y + h - 52), (bx + 26, y + h - 68), (bx + 56, y + h - 52)], (139, 26, 26))
-    for sx in (90, 230):                                   # smoke columns
-        for j in range(4):
-            cv.circle(x + sx + (j % 2) * 8, y + 14 + j * 12, 9, (180, 175, 170))
-    cv.line(x + 60, y + 30, x + 70, y + 44, (255, 220, 60), 2)
-    cv.circle(x + 150, y + 40, 4, (255, 220, 60))
+        bx = x + 8 + i * 46
+        cv.rect(bx, y + 20, 34, 12, (120, 90, 60))
+        cv.poly([(bx - 3, y + 20), (bx + 17, y + 10), (bx + 37, y + 20)], (139, 26, 26))
+    for sx in (70, 150):                                   # smoke columns
+        for j in range(3):
+            cv.circle(x + sx + (j % 2) * 6, y + 4 + j * 6, 5, (180, 175, 170))
+    cv.circle(x + 120, y + 8, 3, (255, 220, 60))
 
 
 def scene_knesset(cv, x, y, w, h):
     cv.rect(x, y, w, h, (222, 228, 235))
-    cv.rect(x + 90, y + 34, 140, 40, (240, 238, 228))     # Knesset hall
-    cv.ellipse(x + 160, y + 34, 34, 16, (120, 140, 160))  # dome
-    cv.rect(x + 160 - 2, y + 12, 4, 10, (120, 140, 160))
-    for i in range(6):
-        cv.rect(x + 100 + i * 20, y + 44, 8, 30, (150, 140, 120))
-    cv.rect(x, y + h - 20, w, 20, (120, 120, 110))
-    for i, (ax, ay, bx, by) in enumerate(((20, 30, 70, 55), (280, 30, 230, 55))):
+    cv.rect(x + 58, y + 12, 84, 22, (240, 238, 228))      # Knesset hall
+    cv.ellipse(x + 100, y + 12, 20, 9, (120, 140, 160))   # dome
+    cv.rect(x + 99, y + 4, 3, 8, (120, 140, 160))
+    for i in range(5):
+        cv.rect(x + 64 + i * 14, y + 20, 5, 14, (150, 140, 120))
+    cv.rect(x, y + 36, w, 6, (120, 120, 110))
+    for ax, ay, bx, by in ((10, 10, 48, 22), (w - 10, 10, w - 48, 22)):
         cv.line(x + ax, y + ay, x + bx, y + by, (17, 122, 101), 3)
-        cv.poly([(x + bx, y + by), (x + bx - 10, y + by - 2), (x + bx - 2, y + by + 8)], (17, 122, 101))
-    cv.circle(x + 45, y + 62, 8, (31, 78, 121))
-    cv.circle(x + 285, y + 62, 8, (176, 58, 46))
+        cv.poly([(x + bx, y + by), (x + bx - 8, y + by - 2), (x + bx - 2, y + by + 6)], (17, 122, 101))
+    cv.circle(x + 30, y + 30, 5, (31, 78, 121))
+    cv.circle(x + w - 30, y + 30, 5, (176, 58, 46))
 
 
 def scene_hormuz(cv, x, y, w, h):
     cv.rect(x, y, w, h, (30, 60, 90))                     # dark sea
-    cv.rect(x, y, w, 22, (60, 70, 90))
-    for i in range(6):
-        cv.line(x + i * 56, y + 30, x + i * 56 + 30, y + 30, (90, 120, 150), 2)
-    cv.rect(x + 40, y + 52, 90, 14, (80, 80, 80))         # drone boat
-    cv.rect(x + 70, y + 40, 26, 12, (120, 120, 120))
-    cv.circle(x + 83, y + 40, 4, (255, 60, 60))
-    for mx, my in ((200, 60), (240, 72), (180, 80)):      # mines
-        cv.circle(x + mx, y + my, 9, (20, 20, 20))
-        for a in range(8):
+    cv.rect(x, y, w, 10, (60, 70, 90))
+    for i in range(4):
+        cv.line(x + i * 48, y + 14, x + i * 48 + 24, y + 14, (90, 120, 150), 2)
+    cv.rect(x + 16, y + 22, 56, 9, (80, 80, 80))          # drone boat
+    cv.rect(x + 34, y + 15, 18, 7, (120, 120, 120))
+    cv.circle(x + 43, y + 15, 3, (255, 60, 60))
+    for mx, my in ((110, 28), (132, 33), (96, 35)):       # mines
+        cv.circle(x + mx, y + my, 6, (20, 20, 20))
+        for a in range(6):
             import math
-            ang = math.pi * a / 4
-            cv.line(x + mx, y + my, x + mx + 13 * math.cos(ang), y + my + 13 * math.sin(ang), (20, 20, 20), 2)
-    for dx, dy in ((270, 30), (285, 44), (258, 46)):      # blast
-        cv.circle(x + dx, y + dy, 10, (255, 200, 60))
-    cv.circle(x + 272, y + 38, 6, (255, 120, 40))
-    cv.line(x + 130, y + 52, x + 190, y + 60, (255, 255, 255), 2)
+            ang = math.pi * a / 3
+            cv.line(x + mx, y + my, x + mx + 9 * math.cos(ang), y + my + 9 * math.sin(ang), (20, 20, 20), 2)
+    for dx, dy in ((160, 12), (170, 20), (152, 20)):      # blast
+        cv.circle(x + dx, y + dy, 7, (255, 200, 60))
+    cv.circle(x + 162, y + 16, 4, (255, 120, 40))
+    cv.line(x + 72, y + 24, x + 96, y + 28, (255, 255, 255), 2)
 
 
 def scene_kyiv(cv, x, y, w, h):
     cv.rect(x, y, w, h, (25, 30, 55))                     # night sky
-    for sx, sy in ((30, 16), (120, 10), (220, 20), (280, 12), (70, 28)):
+    for sx, sy in ((14, 6), (60, 4), (120, 6), (170, 5), (40, 12)):
         cv.circle(x + sx, y + sy, 2, (255, 255, 255))
-    for i, bh in enumerate((30, 44, 36, 26)):
-        cv.rect(x + 12 + i * 30, y + h - 26 - bh, 22, bh, (60, 60, 75))
-    cv.rect(x + 150, y + h - 26, w - 150, 26, (45, 45, 60))
-    for dx, dy in ((180, 34), (210, 52), (250, 40)):      # drones
-        cv.ellipse(x + dx, y + dy, 12, 4, (150, 150, 150))
-        cv.circle(x + dx, y + dy, 3, (200, 200, 200))
-    for bx, by in ((200, 60), (270, 58)):                 # intercept blasts
-        cv.circle(x + bx, y + by, 11, (255, 180, 40))
-        cv.circle(x + bx, y + by, 6, (255, 90, 30))
-    cv.line(x + 180, y + 34, x + 200, y + 60, (255, 220, 100), 2)
-    cv.line(x + 250, y + 40, x + 270, y + 58, (255, 220, 100), 2)
+    for i, bh in enumerate((16, 22, 18, 12)):
+        cv.rect(x + 8 + i * 20, y + 38 - bh, 15, bh, (60, 60, 75))
+    cv.rect(x + 92, y + 30, w - 92, 12, (45, 45, 60))
+    for dx, dy in ((110, 14), (140, 20), (165, 14)):      # drones
+        cv.ellipse(x + dx, y + dy, 9, 3, (150, 150, 150))
+        cv.circle(x + dx, y + dy, 2, (200, 200, 200))
+    for bx, by in ((125, 28), (158, 28)):                 # intercept blasts
+        cv.circle(x + bx, y + by, 7, (255, 180, 40))
+        cv.circle(x + bx, y + by, 4, (255, 90, 30))
+    cv.line(x + 110, y + 14, x + 125, y + 28, (255, 220, 100), 2)
 
 
 def scene_swiss(cv, x, y, w, h):
     cv.rect(x, y, w, h, (228, 232, 240))
-    cv.rect(x + 130, y + 14, 70, 70, (220, 30, 30))       # Swiss flag
-    cv.rect(x + 158, y + 26, 14, 46, (255, 255, 255))
-    cv.rect(x + 144, y + 40, 42, 14, (255, 255, 255))
-    cv.rect(x + 16, y + 30, 52, 36, (255, 255, 255))      # ballot box
-    cv.rect(x + 16, y + 30, 52, 8, (31, 78, 121))
-    cv.rect(x + 34, y + 22, 16, 10, (60, 60, 60))
-    cv.line(x + 24, y + 52, x + 34, y + 62, (31, 78, 121), 4)
-    cv.line(x + 34, y + 62, x + 60, y + 38, (31, 78, 121), 4)
-    cv.rect(x + 84, y + 26, 36, 44, (150, 110, 60))       # crate
-    cv.line(x + 84, y + 48, x + 120, y + 48, (100, 70, 40), 2)
-    cv.line(x + 102, y + 26, x + 102, y + 70, (100, 70, 40), 2)
-    draw_text(cv, FONTS["sansb"], 20, x + 216, y + 84, "54.3%", RED)
-    cv.rect(x + 216, y + 30, 96, 6, (31, 78, 121))
-    cv.rect(x + 216, y + 40, 52, 6, (176, 58, 46))
+    cv.rect(x + w - 44, y + 3, 38, 34, (220, 30, 30))     # Swiss flag
+    cv.rect(x + w - 29, y + 9, 8, 22, (255, 255, 255))
+    cv.rect(x + w - 38, y + 18, 26, 8, (255, 255, 255))
+    cv.rect(x + 8, y + 8, 36, 22, (255, 255, 255))        # ballot box
+    cv.rect(x + 8, y + 8, 36, 6, (31, 78, 121))
+    cv.rect(x + 20, y + 4, 12, 6, (60, 60, 60))
+    cv.line(x + 14, y + 20, x + 21, y + 26, (31, 78, 121), 3)
+    cv.line(x + 21, y + 26, x + 38, y + 14, (31, 78, 121), 3)
+    cv.rect(x + 52, y + 10, 24, 20, (150, 110, 60))       # crate
+    cv.line(x + 52, y + 20, x + 76, y + 20, (100, 70, 40), 2)
+    cv.line(x + 64, y + 10, x + 64, y + 30, (100, 70, 40), 2)
+    cv.rect(x + 84, y + 6, 34, 4, (31, 78, 121))
+    cv.rect(x + 84, y + 12, 20, 4, (176, 58, 46))
+    draw_text(cv, FONTS["sansb"], 13, x + 84, y + 38, "54.3%", RED)
 
 
 def scene_quake(cv, x, y, w, h):
     cv.rect(x, y, w, h, (200, 215, 225))
-    cv.poly([(x + 30, y + h - 20), (x + 90, y + 14), (x + 150, y + h - 20)], (120, 110, 105))
-    cv.poly([(x + 76, y + 26), (x + 90, y + 14), (x + 104, y + 26)], (255, 255, 255))
-    cv.poly([(x + 170, y + h - 20), (x + 215, y + 34), (x + 260, y + h - 20)], (140, 130, 125))
-    cv.poly([(x + 205, y + 42), (x + 215, y + 34), (x + 225, y + 42)], (255, 255, 255))
-    cv.rect(x + 12, y + 66, w - 24, 22, (255, 255, 255))  # seismograph strip
-    pts = [(12, 77), (30, 77), (40, 70), (50, 84), (60, 66), (70, 86), (80, 77),
-           (110, 77), (120, 72), (130, 82), (140, 77), (170, 77), (180, 68),
-           (190, 86), (200, 77), (230, 77), (250, 70), (260, 84), (300, 77)]
+    cv.poly([(x + 8, y + 28), (x + 40, y + 8), (x + 72, y + 28)], (120, 110, 105))
+    cv.poly([(x + 32, y + 14), (x + 40, y + 8), (x + 48, y + 14)], (255, 255, 255))
+    cv.poly([(x + 80, y + 28), (x + 104, y + 14), (x + 128, y + 28)], (140, 130, 125))
+    cv.poly([(x + 98, y + 18), (x + 104, y + 14), (x + 110, y + 18)], (255, 255, 255))
+    cv.rect(x + 6, y + 30, w - 12, 10, (255, 255, 255))   # seismograph strip
+    pts = [(8, 35), (20, 35), (26, 31), (32, 39), (38, 32), (44, 38), (50, 35),
+           (70, 35), (76, 32), (82, 38), (88, 35), (110, 35), (116, 31),
+           (122, 39), (128, 35), (150, 35), (160, 32), (170, 38), (180, 35)]
     for i in range(len(pts) - 1):
         cv.line(x + pts[i][0], y + pts[i][1], x + pts[i + 1][0], y + pts[i + 1][1], (139, 26, 26), 2)
-    draw_text(cv, FONTS["sansb"], 18, x + 250, y + 30, "M6.7", RED)
-    cv.circle(x + 290, y + 58, 4, (139, 26, 26))
+    draw_text(cv, FONTS["sansb"], 13, x + w - 52, y + 14, "M6.7", RED)
 
 
 def scene_space(cv, x, y, w, h):
     cv.rect(x, y, w, h, (15, 25, 50))                     # space
-    for sx, sy in ((20, 12), (90, 20), (160, 10), (260, 16), (300, 30)):
-        cv.circle(x + sx, y + sy, 2, (255, 255, 255))
-    cv.poly([(x + 40, y + 30), (x + 50, y + 14), (x + 60, y + 30)], (255, 255, 255))
-    cv.rect(x + 42, y + 30, 16, 34, (220, 220, 220))      # rocket
-    cv.rect(x + 42, y + 30, 16, 8, (200, 40, 40))
-    cv.poly([(x + 34, y + 64), (x + 42, y + 50), (x + 42, y + 64)], (200, 40, 40))
-    cv.poly([(x + 58, y + 64), (x + 58, y + 50), (x + 66, y + 64)], (200, 40, 40))
-    cv.poly([(x + 44, y + 64), (x + 50, y + 88), (x + 56, y + 64)], (255, 180, 40))
-    cv.circle(x + 50, y + 44, 4, (31, 78, 121))
-    cv.rect(x + 220, y + 22, 70, 12, (180, 180, 180))     # station
-    cv.rect(x + 200, y + 18, 20, 20, (120, 160, 200))
-    cv.rect(x + 290, y + 18, 20, 20, (120, 160, 200))
-    cv.rect(x + 245, y + 12, 20, 32, (220, 220, 220))
-    cv.rect(x + 120, y + 70, 60, 14, (255, 255, 255))     # crop tray
-    for i in range(4):
-        cv.line(x + 130 + i * 14, y + 70, x + 130 + i * 14, y + 58, (30, 132, 73), 3)
-        cv.ellipse(x + 130 + i * 14, y + 56, 5, 3, (30, 132, 73))
+    for sx, sy in ((10, 6), (50, 8), (90, 5), (150, 6), (180, 10)):
+        cv.circle(x + sx, y + sy, 1, (255, 255, 255))
+    cv.poly([(x + 22, y + 14), (x + 28, y + 4), (x + 34, y + 14)], (255, 255, 255))
+    cv.rect(x + 23, y + 14, 10, 16, (220, 220, 220))      # rocket
+    cv.rect(x + 23, y + 14, 10, 5, (200, 40, 40))
+    cv.poly([(x + 19, y + 30), (x + 23, y + 24), (x + 23, y + 30)], (200, 40, 40))
+    cv.poly([(x + 33, y + 30), (x + 33, y + 24), (x + 37, y + 30)], (200, 40, 40))
+    cv.poly([(x + 24, y + 30), (x + 28, y + 40), (x + 32, y + 30)], (255, 180, 40))
+    cv.circle(x + 28, y + 21, 2, (31, 78, 121))
+    cv.rect(x + 120, y + 8, 44, 8, (180, 180, 180))       # station
+    cv.rect(x + 108, y + 5, 12, 14, (120, 160, 200))
+    cv.rect(x + 164, y + 5, 12, 14, (120, 160, 200))
+    cv.rect(x + 136, y + 3, 12, 18, (220, 220, 220))
+    cv.rect(x + 56, y + 33, 40, 7, (255, 255, 255))       # crop tray
+    for i in range(3):
+        cv.line(x + 64 + i * 12, y + 33, x + 64 + i * 12, y + 27, (30, 132, 73), 2)
+        cv.ellipse(x + 64 + i * 12, y + 26, 4, 2, (30, 132, 73))
 
 
 def scene_ebola(cv, x, y, w, h):
     cv.rect(x, y, w, h, (225, 232, 225))
-    cv.poly([(x + 120, y + 14), (x + 190, y + 22), (x + 210, y + 48),
-             (x + 180, y + 82), (x + 130, y + 80), (x + 110, y + 48)], (150, 190, 150))
-    cv.poly([(x + 130, y + 26), (x + 170, y + 30), (x + 185, y + 52),
-             (x + 165, y + 70), (x + 135, y + 66), (x + 122, y + 46)], (90, 140, 90))
-    for dx, dy in ((140, 40), (165, 52), (150, 62), (175, 36)):
-        cv.circle(x + dx, y + dy, 5, (200, 30, 30))
-    cv.rect(x + 16, y + 16, 34, 34, (255, 255, 255))      # medical cross
-    cv.rect(x + 28, y + 22, 10, 22, (200, 30, 30))
-    cv.rect(x + 22, y + 28, 22, 10, (200, 30, 30))
-    cv.rect(x + 16, y + 62, 60, 18, (139, 26, 26))
-    draw_text(cv, FONTS["sansb"], 11, x + 22, y + 76, "6,025", WHITE)
-    cv.rect(x + 230, y + 60, 70, 16, (31, 78, 121))
-    draw_text(cv, FONTS["sansb"], 10, x + 236, y + 73, "8 PROVINCES", WHITE)
+    cv.poly([(x + 84, y + 4), (x + 118, y + 8), (x + 128, y + 22),
+             (x + 112, y + 38), (x + 86, y + 36), (x + 78, y + 18)], (150, 190, 150))
+    cv.poly([(x + 90, y + 10), (x + 110, y + 12), (x + 118, y + 22),
+             (x + 106, y + 32), (x + 90, y + 30), (x + 84, y + 18)], (90, 140, 90))
+    for dx, dy in ((96, 16), (108, 22), (100, 28), (114, 14)):
+        cv.circle(x + dx, y + dy, 3, (200, 30, 30))
+    cv.rect(x + 6, y + 4, 22, 22, (255, 255, 255))        # medical cross
+    cv.rect(x + 15, y + 8, 6, 14, (200, 30, 30))
+    cv.rect(x + 10, y + 13, 14, 6, (200, 30, 30))
+    cv.rect(x + 6, y + 30, 52, 11, (139, 26, 26))
+    draw_text(cv, FONTS["sansb"], 9, x + 10, y + 39, "6,025", WHITE)
+    cv.rect(x + w - 66, y + 30, 60, 11, (31, 78, 121))
+    draw_text(cv, FONTS["sansb"], 8, x + w - 62, y + 39, "8 PROVINCES", WHITE)
 
 
 def scene_arsenal(cv, x, y, w, h):
     cv.rect(x, y, w, h, (60, 150, 70))                    # pitch
-    cv.rect(x, y, w, 6, (255, 255, 255))
-    cv.rect(x, y + h - 6, w, 6, (255, 255, 255))
+    cv.rect(x, y, w, 3, (255, 255, 255))
+    cv.rect(x, y + h - 3, w, 3, (255, 255, 255))
     cv.line(x + w // 2, y, x + w // 2, y + h, (255, 255, 255), 2)
-    cv.circle(x + w // 2, y + h // 2, 16, (255, 255, 255))
-    cv.ring(x + w // 2, y + h // 2, 16, 2, (255, 255, 255))
-    cv.rect(x + 30, y + 18, 22, 30, (220, 30, 30))        # red shirt
-    cv.circle(x + 41, y + 14, 6, (220, 180, 140))
-    cv.rect(x + 70, y + 30, 22, 30, (130, 200, 235))      # sky-blue shirt
-    cv.circle(x + 81, y + 26, 6, (200, 160, 120))
-    cv.rect(x + 250, y + 16, 50, 24, (20, 20, 20))        # scoreboard
-    draw_text(cv, FONTS["sansb"], 15, x + 256, y + 34, "2-2", WHITE)
-    cv.circle(x + 180, y + 60, 8, (255, 255, 255))        # ball
-    cv.circle(x + 180, y + 60, 3, (20, 20, 20))
-    cv.line(x + 52, y + 48, x + 120, y + 44, (255, 255, 255), 2)
+    cv.circle(x + w // 2, y + h // 2, 10, (255, 255, 255))
+    cv.ring(x + w // 2, y + h // 2, 10, 2, (255, 255, 255))
+    cv.rect(x + 14, y + 10, 14, 18, (220, 30, 30))        # red shirt
+    cv.circle(x + 21, y + 8, 4, (220, 180, 140))
+    cv.rect(x + 36, y + 16, 14, 18, (130, 200, 235))      # sky-blue shirt
+    cv.circle(x + 43, y + 14, 4, (200, 160, 120))
+    cv.rect(x + w - 48, y + 4, 42, 16, (20, 20, 20))      # scoreboard
+    draw_text(cv, FONTS["sansb"], 11, x + w - 42, y + 16, "2-2", WHITE)
+    cv.circle(x + 120, y + 32, 5, (255, 255, 255))        # ball
+    cv.circle(x + 120, y + 32, 2, (20, 20, 20))
+    cv.line(x + 28, y + 28, x + 60, y + 26, (255, 255, 255), 2)
 
 
 def scene_rugby(cv, x, y, w, h):
     cv.rect(x, y, w, h, (70, 140, 80))
     cv.line(x + w // 2, y, x + w // 2, y + h, (255, 255, 255), 2)
-    cv.rect(x + 14, y + 10, 8, h - 20, (255, 255, 255))
-    cv.rect(x + w - 22, y + 10, 8, h - 20, (255, 255, 255))
-    cv.ellipse(x + 70, y + 46, 16, 10, (200, 140, 60))    # oval ball
-    cv.line(x + 58, y + 46, x + 82, y + 46, (255, 255, 255), 2)
-    cv.rect(x + 120, y + 30, 18, 30, (0, 0, 0))           # black shirt
-    cv.circle(x + 129, y + 26, 6, (220, 180, 140))
-    cv.rect(x + 160, y + 44, 18, 30, (255, 220, 60))      # yellow shirt
-    cv.circle(x + 169, y + 40, 6, (180, 140, 100))
-    cv.rect(x + 250, y + 40, 26, 22, (220, 180, 60))      # trophy
-    cv.rect(x + 250, y + 62, 26, 5, (180, 140, 40))
-    cv.rect(x + 254, y + 67, 18, 4, (180, 140, 40))
-    draw_text(cv, FONTS["sansb"], 16, x + 220, y + 26, "27-0", WHITE)
-
+    cv.rect(x + 8, y + 5, 5, h - 10, (255, 255, 255))
+    cv.rect(x + w - 13, y + 5, 5, h - 10, (255, 255, 255))
+    cv.ellipse(x + 40, y + 20, 11, 7, (200, 140, 60))     # oval ball
+    cv.line(x + 32, y + 20, x + 48, y + 20, (255, 255, 255), 2)
+    cv.rect(x + 66, y + 14, 12, 18, (0, 0, 0))            # black shirt
+    cv.circle(x + 72, y + 12, 4, (220, 180, 140))
+    cv.rect(x + 88, y + 20, 12, 18, (255, 220, 60))       # yellow shirt
+    cv.circle(x + 94, y + 18, 4, (180, 140, 100))
+    cv.rect(x + w - 40, y + 18, 18, 14, (220, 180, 60))   # trophy
+    cv.rect(x + w - 40, y + 32, 18, 3, (180, 140, 40))
+    cv.rect(x + w - 37, y + 35, 12, 3, (180, 140, 40))
+    draw_text(cv, FONTS["sansb"], 12, x + w - 44, y + 14, "27-0", WHITE)
 
 SCENES = [scene_spain, scene_taiwan, scene_gaza, scene_myanmar,
           scene_knesset, scene_hormuz, scene_kyiv, scene_swiss,
@@ -742,15 +751,15 @@ SCENES = [scene_spain, scene_taiwan, scene_gaza, scene_myanmar,
 STORIES = [
     ("SPAIN", "ELECTIONS", "EUROPE", "Spain votes in snap election",
      "38.7 million Spaniards vote today for a new parliament. Polls put the conservative PP ahead, but it needs the far-right VOX to reach the 176 seats for a majority.",
-     "A PP\u2013Vox deal would put the far right in national government for the first time since 1975.",
+     "PP\u2013Vox in power \u2014 a far-right first since 1975.",
      "AP/WSJ", "CONFIRMED"),
     ("TAIWAN", "ELECTIONS", "EAST ASIA", "KMT keeps 11 of 22",
      "The KMT wins 11 of 22 local posts; the DPP takes 10, including Taichung. Nuclear vote passes, 62% to 38%.",
-     "The DPP doubles its local haul \u2014 but loses the nuclear argument.",
+     "DPP doubles its local haul, but loses the nuclear vote.",
      "Al Jazeera/Focus Taiwan", "CONFIRMED"),
     ("GAZA", "POLITICS", "MIDDLE EAST", "Israel approves Gaza force",
      "Israel's security cabinet approves a pilot International Stabilization Force for Gaza to disarm Hamas, and signs a Status of Forces Agreement.",
-     "The first foreign force for Gaza under the Trump peace plan \u2014 about 4,000 troops in the first phase.",
+     "First foreign force for Gaza, about 4,000 troops.",
      "Breitbart/AAP", "REPORTED"),
     ("MOE BYE, MYANMAR", "CONFLICT", "SOUTH ASIA", "Bombs hit a wedding",
      "At least 21 killed, five of them children, as jets hit a wedding in Moe Bye. About 60 have died in three days of air strikes.",
@@ -787,25 +796,25 @@ STORIES = [
 # (number, place, region, headline, source)
 ALSO_ON = [
     (14, "KUNAR", "SOUTH ASIA", "Blast beside a school kills 10, wounds 110", "AP/CNN"),
-    (15, "CALIFORNIA", "NORTH AMERICA", "5.0 quake off Manhattan Beach, no major damage", "USGS/BBC"),
+    (15, "CALIFORNIA", "NORTH AMERICA", "5.0 quake off Manhattan Beach, no damage", "USGS/BBC"),
     (16, "DAVIS CUP", "EUROPE", "Spain beat Britain 2-0 to reach the final", "Wires"),
-    (17, "GAZA", "MIDDLE EAST", "Funerals held for two MSF workers killed at a clinic", "MSF/Wires"),
-    (18, "NEW YORK", "NORTH AMERICA", "100th Macy's parade marches after storm delay", "BBC/Le Monde"),
+    (17, "GAZA", "MIDDLE EAST", "Funerals for two MSF workers killed at clinic", "MSF/Wires"),
+    (18, "NEW YORK", "NORTH AMERICA", "100th Macy's parade marches after delay", "BBC/Le Monde"),
     (19, "CHESS", "WORLD", "Gukesh and Sindarov draw Game 4, level at 2-2", "Chess.com"),
     (20, "SWITZERLAND", "EUROPE", "Voters ban loud fireworks, reject VAT rise", "QNC News"),
-    (21, "DHAKA", "SOUTH ASIA", "Bangladesh, Pakistan sign 5-year food trade deal", "KhabarWire"),
-    (22, "TAIYUAN", "EAST ASIA", "China launches 4 satellites on Long March-6C", "People's Daily"),
+    (21, "DHAKA", "SOUTH ASIA", "Bangladesh, Pakistan sign 5-year food deal", "KhabarWire"),
+    (22, "TAIYUAN", "EAST ASIA", "China launches 4 satellites, Long March-6C", "People's Daily"),
     (23, "RIYADH", "MIDDLE EAST", "Saudi coalition stops 3 Houthi missiles", "SPA"),
     (24, "RIYADH", "MIDDLE EAST", "Pakistan sends troops to Saudi Arabia", "Critical Threats"),
     (25, "TEHRAN", "MIDDLE EAST", "Rial hits 3,000,000 per dollar; truck strike day 8", "Breitbart"),
-    (26, "NIAMEY", "AFRICA", "Niger sanctions China's CNPC over $5bn oil revenue", "AFP"),
-    (27, "MOGADISHU", "AFRICA", "Somalia starts polio drive for 1.4m children", "UNICEF/WHO"),
+    (26, "NIAMEY", "AFRICA", "Niger sanctions China's CNPC over oil revenue", "AFP"),
+    (27, "MOGADISHU", "AFRICA", "Somalia starts polio drive for 1.4m kids", "UNICEF/WHO"),
     (28, "TUSCALOOSA", "NORTH AMERICA", "Auburn stun Alabama 30-23 in Iron Bowl", "AP"),
-    (29, "SFAX", "AFRICA", "Thousands march over prices and freedoms", "Roya/Nation Africa"),
+    (29, "SFAX", "AFRICA", "Thousands march over prices and freedoms", "Roya"),
     (30, "FIBA", "WORLD", "Five more nations reach 2027 World Cup", "Hoops Rumors"),
     (31, "GIZA", "AFRICA", "Egypt tanker fire toll rises to 34", "Wikipedia/Egypt Today"),
-    (32, "FAMAGUSTA", "EUROPE", "Storm Argos floods homes in Cyprus", "Cyprus News Digest"),
-    (33, "LONDON", "EUROPE", "Eurostar cancels trains to Paris and Brussels", "Travel And Tour World"),
+    (32, "FAMAGUSTA", "EUROPE", "Storm Argos floods Cyprus homes", "Cyprus News Digest"),
+    (33, "LONDON", "EUROPE", "Eurostar cancels Paris/Brussels trains", "Travel And Tour World"),
     (34, "THE HAGUE", "WORLD", "AP: ICC failed to vet judicial candidates", "AP/PBS"),
     (35, "MUMBAI", "SOUTH ASIA", "Foreign investors pour $13bn into India", "DailyScope"),
     (36, "JOHANNESBURG", "AFRICA", "New mayor Mashaba visits Hillbrow", "Mzansi Today"),
@@ -911,7 +920,7 @@ def draw_page(cv):
         x = 12 + i * cell_w
         if i:
             cv.line(x - 4, 130, x - 4, 176, (200, 195, 180), 1)
-        draw_text(cv, FONTS["sansb"], 28, x, 158, num, RED if i % 2 == 0 else INK)
+        draw_text(cv, FONTS["sansb"], 26, x, 158, num, RED if i % 2 == 0 else INK)
         draw_text(cv, FONTS["sans"], 11, x, 176, cap, GREY)
     cv.line(12, 180, W - 12, 180, (200, 195, 180), 1)
     # region chips
@@ -926,8 +935,8 @@ def draw_page(cv):
         cx += w + 6
     # UTC strip
     cv.rect(0, 202, W, 20, DARK)
-    utc = "THE DAY IN UTC   03:53 UTC China launches 4 satellites  |  11:00 UTC Swiss polls close  |  15:47 UTC SpaceX Cygnus lifts off  |  AFTERNOON Taiwan count: KMT 11, DPP 10  |  EVENING Spain votes counted  |  NIGHT Gaza force approved"
-    draw_text(cv, FONTS["sans"], 10, 12, 216, utc, WHITE)
+    utc = "THE DAY IN UTC   03:53 China launches 4 satellites  |  11:00 Swiss polls close  |  15:47 SpaceX Cygnus lifts off  |  AFTERNOON Taiwan: KMT 11, DPP 10  |  EVENING Spain counted  |  NIGHT Gaza force approved"
+    draw_text(cv, FONTS["sans"], 9, 12, 216, utc, WHITE)
     # 3 big cards
     for i in range(3):
         place, beat, region, head, summ, why, src, bdg = STORIES[i]
@@ -937,31 +946,32 @@ def draw_page(cv):
         cv.rect(x, 222, cw, 2, REGION[region])
         SCENES[i](cv, x + 4, 226, cw - 8, 95)
         draw_text(cv, FONTS["sansb"], 10, x + 8, 338, "%s \u00b7 %s" % (place, beat), REGION[region])
+        badge(cv, x + cw - 66, 328, bdg)
         draw_text(cv, FONTS["serifb"], 17, x + 8, 358, head, INK)
-        draw_wrapped(cv, FONTS["sans"], 12, x + 8, 378, summ, INK, cw - 16, 15)
-        draw_text(cv, FONTS["sansb"], 11, x + 8, 410,
-                  fit_one_line(FONTS["sansb"], 11, "WHY IT MATTERS: " + why, cw - 16), RED)
+        draw_wrapped_max(cv, FONTS["sans"], 12, x + 8, 378, summ, INK, cw - 16, 2, 15)
+        draw_text(cv, FONTS["sansb"], 9, x + 8, 410,
+                  fit_one_line(FONTS["sansb"], 9, "WHY: " + why, cw - 16), RED)
         draw_text(cv, FONTS["sans"], 10, x + 8, 422, "Source: " + src, GREY)
-        bw = badge(cv, x + cw - 92, 412, bdg)
     # 10 small cards
     for i in range(10):
         place, beat, region, head, summ, why, src, bdg = STORIES[3 + i]
         col, row = i % 5, i // 5
         x = 10 + col * 202
-        y = 428 + row * 104
+        y = 426 + row * 102
         cw, ch = 196, 100
         cv.rect(x, y, cw, ch, WHITE)
         cv.rect(x, y, cw, 2, REGION[region])
         SCENES[3 + i](cv, x + 3, y + 4, cw - 6, 42)
-        draw_text(cv, FONTS["sansb"], 9, x + 6, y + 60, "%s \u00b7 %s" % (place, beat), REGION[region])
-        n = draw_wrapped(cv, FONTS["serifb"], 12, x + 6, y + 74, head, INK, cw - 12, 14)
-        sy = y + 74 + n * 14
-        draw_wrapped(cv, FONTS["sans"], 10, x + 6, sy + 2, summ, INK, cw - 12, 12)
-        draw_text(cv, FONTS["sans"], 8, x + 6, y + ch - 5, "Source: " + src, GREY)
-        badge(cv, x + cw - 62, y + ch - 15, bdg)
+        draw_text(cv, FONTS["sansb"], 9, x + 6, y + 55, "%s \u00b7 %s" % (place, beat), REGION[region])
+        draw_wrapped_max(cv, FONTS["serifb"], 11, x + 6, y + 66, head, INK, cw - 12, 2, 12)
+        draw_text(cv, FONTS["sans"], 9, x + 6, y + 89,
+                  fit_one_line(FONTS["sans"], 9, summ, cw - 70), INK)
+        draw_text(cv, FONTS["sans"], 8, x + 6, y + 100,
+                  fit_one_line(FONTS["sans"], 8, "Source: " + src, cw - 70), GREY)
+        badge(cv, x + cw - 62, y + 89, bdg)
     # map (left) + ALSO ON (right)
-    mx, my, mw = 10, 632, 330
-    draw_text(cv, FONTS["sansb"], 12, mx, 648, "WHERE IT HAPPENED \u2014 the 13 pictured stories", INK)
+    mx, my, mw = 10, 632, 300
+    draw_text(cv, FONTS["sansb"], 12, mx, 648, "WHERE IT HAPPENED \u2014 13 STORIES", INK)
     map_x0, map_y0, map_w, map_h = mx, 654, mw, 148
     cv.rect(map_x0, map_y0, map_w, map_h, (225, 235, 240))
     lon0, lon1, lat0, lat1 = -180.0, 180.0, 85.0, -60.0
@@ -991,10 +1001,8 @@ def draw_page(cv):
         draw_text(cv, FONTS["sansb"], 9, px - tw / 2, py + 3, label, WHITE)
     # legend + editor's check under map
     ly = 810
-    draw_text(cv, FONTS["sans"], 10, mx, ly + 10,
-              "HOW SURE: OFFICIAL = authority's own word \u00b7 CONFIRMED = two or more major outlets", GREY)
-    draw_text(cv, FONTS["sans"], 10, mx, ly + 24,
-              "REPORTED = one outlet \u00b7 CLAIM = one side's account", GREY)
+    draw_wrapped(cv, FONTS["sans"], 9, mx, ly + 10,
+                 "HOW SURE: OFFICIAL = authority's own word \u00b7 CONFIRMED = two or more major outlets \u00b7 REPORTED = one outlet \u00b7 CLAIM = one side's account", GREY, mw, 12)
     ey = 842
     cv.rect(mx, ey, mw, 86, (255, 250, 220))
     cv.rect(mx, ey, mw, 2, RED)
@@ -1004,22 +1012,22 @@ def draw_page(cv):
           "picture + short label. FAITHFUL: as reported, no hype. CRAFT: legible at 300px.")
     draw_wrapped(cv, FONTS["sans"], 10, mx + 8, ey + 32, ed, INK, mw - 16, 13)
     # ALSO ON
-    ax = 350
+    ax = 320
     draw_text(cv, FONTS["sansb"], 12, ax, 648,
-              "ALSO ON SUNDAY \u2014 27 MORE STORIES, NUMBERED AND COLOUR-MATCHED BY REGION", INK)
-    col_w = 330
+              "ALSO ON SUNDAY \u2014 27 MORE STORIES", INK)
+    col_w = 345
     for j, (num, place, region, head, src) in enumerate(ALSO_ON):
         col = j // 14
         row = j % 14
         x = ax + col * (col_w + 4)
-        y = 668 + row * 19
+        y = 666 + row * 18
         num_s = "%d" % num
-        nw = text_w(FONTS["sansb"], 11, num_s)
-        cv.rect(x, y - 10, nw + 8, 13, REGION[region])
-        draw_text(cv, FONTS["sansb"], 11, x + 4, y + 1, num_s, WHITE)
+        nw = text_w(FONTS["sansb"], 9, num_s)
+        cv.rect(x, y - 9, nw + 8, 12, REGION[region])
+        draw_text(cv, FONTS["sansb"], 9, x + 4, y + 1, num_s, WHITE)
         rest = "%s: %s (%s)" % (place, head, src)
-        draw_text(cv, FONTS["sans"], 11, x + nw + 12, y + 1,
-                  fit_one_line(FONTS["sans"], 11, rest, col_w - nw - 14), INK)
+        draw_text(cv, FONTS["sans"], 9, x + nw + 12, y + 1,
+                  fit_one_line(FONTS["sans"], 9, rest, col_w - nw - 14), INK)
     # DATE CHECK
     dy = 928
     cv.rect(12, dy, W - 24, 2, RED)
@@ -1042,7 +1050,7 @@ def write_png(cv, path):
     prev = bytes(stride)
     for yy in range(H):
         row = bytes(cv.px[yy * stride:(yy + 1) * stride])
-        up = bytes(a ^ b for a, b in zip(row, prev))
+        up = bytes((a - b) & 0xFF for a, b in zip(row, prev))
         if sum(up) < sum(row):
             raw.append(2)
             raw.extend(up)
