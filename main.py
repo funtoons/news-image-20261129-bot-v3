@@ -502,12 +502,16 @@ GREY = (90, 90, 90)
 WHITE = (255, 255, 255)
 SKY = (183, 214, 232)
 REGION = {
-    "EUROPE": (31, 78, 121),
-    "EAST ASIA": (176, 58, 46),
-    "SOUTH ASIA": (192, 57, 43),
-    "MIDDLE EAST": (17, 122, 101),
-    "NORTH AMERICA": (106, 61, 154),
-    "AFRICA": (30, 132, 73),
+    "SOUTHERN EUROPE": (31, 78, 121),
+    "WESTERN EUROPE": (46, 134, 193),
+    "NORTHERN EUROPE": (21, 67, 96),
+    "EASTERN EUROPE": (126, 81, 9),
+    "WESTERN ASIA": (17, 122, 101),
+    "EASTERN ASIA": (176, 58, 46),
+    "SOUTHERN ASIA": (211, 84, 0),
+    "NORTHERN AMERICA": (106, 61, 154),
+    "NORTHERN AFRICA": (183, 149, 11),
+    "SUB-SAHARAN AFRICA": (30, 132, 73),
     "WORLD": (93, 109, 126),
 }
 
@@ -749,79 +753,79 @@ SCENES = [scene_spain, scene_taiwan, scene_gaza, scene_myanmar,
 # ---------------------------------------------------------------- data
 # (place, beat, region, headline, summary, why, source, badge)
 STORIES = [
-    ("SPAIN", "ELECTIONS", "EUROPE", "Spain votes in snap election",
+    ("SPAIN", "ELECTIONS", "SOUTHERN EUROPE", "Spain votes in snap election",
      "38.7 million Spaniards vote today for a new parliament. Polls put the conservative PP ahead, but it needs the far-right VOX to reach the 176 seats for a majority.",
      "PP\u2013Vox in power \u2014 a far-right first since 1975.",
      "AP/WSJ", "CONFIRMED"),
-    ("TAIWAN", "ELECTIONS", "EAST ASIA", "KMT keeps 11 of 22",
+    ("TAIWAN", "ELECTIONS", "EASTERN ASIA", "KMT keeps 11 of 22",
      "The KMT wins 11 of 22 local posts; the DPP takes 10, including Taichung. Nuclear vote passes, 62% to 38%.",
      "DPP doubles its local haul, but loses the nuclear vote.",
      "Al Jazeera/Focus Taiwan", "CONFIRMED"),
-    ("GAZA", "POLITICS", "MIDDLE EAST", "Israel approves Gaza force",
+    ("GAZA", "POLITICS", "WESTERN ASIA", "Israel approves Gaza force",
      "Israel's security cabinet approves a pilot International Stabilization Force for Gaza to disarm Hamas, and signs a Status of Forces Agreement.",
      "First foreign force for Gaza, about 4,000 troops.",
      "Breitbart/AAP", "REPORTED"),
-    ("MOE BYE, MYANMAR", "CONFLICT", "SOUTH ASIA", "Bombs hit a wedding",
+    ("MOE BYE, MYANMAR", "CONFLICT", "SOUTHERN ASIA", "Bombs hit a wedding",
      "21 killed, five children; 60 dead in 3 days.",
      "", "AFP/BBC", "REPORTED"),
-    ("JERUSALEM", "POLITICS", "MIDDLE EAST", "Netanyahu offers to step aside",
+    ("JERUSALEM", "POLITICS", "WESTERN ASIA", "Netanyahu offers to step aside",
      "Netanyahu offers Eisenkot the top job first.",
      "", "CNN/The Times", "CONFIRMED"),
-    ("HORMUZ", "CONFLICT", "MIDDLE EAST", "US destroys IRGC sea drone",
+    ("HORMUZ", "CONFLICT", "WESTERN ASIA", "US destroys IRGC sea drone",
      "US destroys IRGC boat before it lays mines.",
      "", "Breitbart/Vocemundi", "REPORTED"),
-    ("KYIV", "CONFLICT", "EUROPE", "1,017 drones downed in a night",
+    ("KYIV", "CONFLICT", "EASTERN EUROPE", "1,017 drones downed in a night",
      "Downed in 19 regions; strikes kill at least 4.",
      "", "EuropeSays/Atlantic Digest", "REPORTED"),
-    ("BERN", "ELECTIONS", "EUROPE", "Swiss ease arms-export rules",
+    ("BERN", "ELECTIONS", "WESTERN EUROPE", "Swiss ease arms-export rules",
      "Looser arms exports backed 54.3% to 45.7%.",
      "", "Reuters/LA Post", "CONFIRMED"),
-    ("KAMCHATKA", "DISASTER", "EAST ASIA", "M6.7 quake shakes Kamchatka",
+    ("KAMCHATKA", "DISASTER", "EASTERN EUROPE", "M6.7 quake shakes Kamchatka",
      "M6.7 quake 83 km away; no tsunami threat.",
      "", "VolcanoDiscovery/Bulletin Observer", "REPORTED"),
-    ("CAPE CANAVERAL", "SPACE", "NORTH AMERICA", "SpaceX flies space crops to ISS",
+    ("CAPE CANAVERAL", "SPACE", "NORTHERN AMERICA", "SpaceX flies space crops to ISS",
      "Falcon 9 launches Cygnus XL to the ISS.",
      "", "Florida Today/Apex Wire", "CONFIRMED"),
-    ("CONGO", "HEALTH", "AFRICA", "Ebola dead pass 6,000",
+    ("CONGO", "HEALTH", "SUB-SAHARAN AFRICA", "Ebola dead pass 6,000",
      "Ebola kills 6,025 of 12,254 cases.",
      "", "Reuters/Health and Family", "CONFIRMED"),
-    ("LONDON", "FOOTBALL", "EUROPE", "Arsenal 2-2 Man City",
+    ("LONDON", "FOOTBALL", "NORTHERN EUROPE", "Arsenal 2-2 Man City",
      "Arsenal draw 2-2 from behind twice; top by 6.",
      "", "Atlantic Digest/Newsbrief", "REPORTED"),
-    ("DUBAI", "RUGBY", "WORLD", "NZ and Fiji win Dubai Sevens",
+    ("DUBAI", "RUGBY", "WESTERN ASIA", "NZ and Fiji win Dubai Sevens",
      "NZ women beat Japan 27-0; Fiji men win title.",
      "", "World Rugby/Limon Leader", "CONFIRMED"),
 ]
 
 # (number, place, region, headline, source)
 ALSO_ON = [
-    (14, "KUNAR", "SOUTH ASIA", "Blast beside a school kills 10, wounds 110", "AP/CNN"),
-    (15, "CALIFORNIA", "NORTH AMERICA", "5.0 quake off Manhattan Beach, no damage", "USGS/BBC"),
-    (16, "DAVIS CUP", "EUROPE", "Spain beat Britain 2-0 to reach the final", "Wires"),
-    (17, "GAZA", "MIDDLE EAST", "Funerals for two MSF workers killed at clinic", "MSF/Wires"),
-    (18, "NEW YORK", "NORTH AMERICA", "100th Macy's parade marches after delay", "BBC/Le Monde"),
+    (14, "KUNAR", "SOUTHERN ASIA", "Blast beside a school kills 10, wounds 110", "AP/CNN"),
+    (15, "CALIFORNIA", "NORTHERN AMERICA", "5.0 quake off Manhattan Beach, no damage", "USGS/BBC"),
+    (16, "DAVIS CUP", "SOUTHERN EUROPE", "Spain beat Britain 2-0 to reach the final", "Wires"),
+    (17, "GAZA", "WESTERN ASIA", "Funerals for two MSF workers killed at clinic", "MSF/Wires"),
+    (18, "NEW YORK", "NORTHERN AMERICA", "100th Macy's parade marches after delay", "BBC/Le Monde"),
     (19, "CHESS", "WORLD", "Gukesh and Sindarov draw Game 4, level at 2-2", "Chess.com"),
-    (20, "SWITZERLAND", "EUROPE", "Voters ban loud fireworks, reject VAT rise", "QNC News"),
-    (21, "DHAKA", "SOUTH ASIA", "Bangladesh, Pakistan sign 5-year food deal", "KhabarWire"),
-    (22, "TAIYUAN", "EAST ASIA", "China launches 4 satellites, Long March-6C", "People's Daily"),
-    (23, "RIYADH", "MIDDLE EAST", "Saudi coalition stops 3 Houthi missiles", "SPA"),
-    (24, "RIYADH", "MIDDLE EAST", "Pakistan sends troops to Saudi Arabia", "Critical Threats"),
-    (25, "TEHRAN", "MIDDLE EAST", "Rial hits 3,000,000 per dollar; truck strike day 8", "Breitbart"),
-    (26, "NIAMEY", "AFRICA", "Niger sanctions China's CNPC over oil revenue", "AFP"),
-    (27, "MOGADISHU", "AFRICA", "Somalia starts polio drive for 1.4m kids", "UNICEF/WHO"),
-    (28, "TUSCALOOSA", "NORTH AMERICA", "Auburn stun Alabama 30-23 in Iron Bowl", "AP"),
-    (29, "SFAX", "AFRICA", "Thousands march over prices and freedoms", "Roya"),
+    (20, "SWITZERLAND", "WESTERN EUROPE", "Voters ban loud fireworks, reject VAT rise", "QNC News"),
+    (21, "DHAKA", "SOUTHERN ASIA", "Bangladesh, Pakistan sign 5-year food deal", "KhabarWire"),
+    (22, "TAIYUAN", "EASTERN ASIA", "China launches 4 satellites, Long March-6C", "People's Daily"),
+    (23, "RIYADH", "WESTERN ASIA", "Saudi coalition stops 3 Houthi missiles", "SPA"),
+    (24, "RIYADH", "WESTERN ASIA", "Pakistan sends troops to Saudi Arabia", "Critical Threats"),
+    (25, "TEHRAN", "WESTERN ASIA", "Rial hits 3,000,000 per dollar; truck strike day 8", "Breitbart"),
+    (26, "NIAMEY", "SUB-SAHARAN AFRICA", "Niger sanctions China's CNPC over oil revenue", "AFP"),
+    (27, "MOGADISHU", "SUB-SAHARAN AFRICA", "Somalia starts polio drive for 1.4m kids", "UNICEF/WHO"),
+    (28, "TUSCALOOSA", "NORTHERN AMERICA", "Auburn stun Alabama 30-23 in Iron Bowl", "AP"),
+    (29, "SFAX", "NORTHERN AFRICA", "Thousands march over prices and freedoms", "Roya"),
     (30, "FIBA", "WORLD", "Five more nations reach 2027 World Cup", "Hoops Rumors"),
-    (31, "GIZA", "AFRICA", "Egypt tanker fire toll rises to 34", "Wikipedia/Egypt Today"),
-    (32, "FAMAGUSTA", "EUROPE", "Storm Argos floods Cyprus homes", "Cyprus News Digest"),
-    (33, "LONDON", "EUROPE", "Eurostar cancels Paris/Brussels", "Travel And Tour World"),
+    (31, "GIZA", "NORTHERN AFRICA", "Egypt tanker fire toll rises to 34", "Wikipedia/Egypt Today"),
+    (32, "FAMAGUSTA", "WESTERN ASIA", "Storm Argos floods Cyprus homes", "Cyprus News Digest"),
+    (33, "LONDON", "WESTERN EUROPE", "Eurostar cancels Paris/Brussels", "Travel And Tour World"),
     (34, "THE HAGUE", "WORLD", "AP: ICC failed to vet judicial candidates", "AP/PBS"),
-    (35, "MUMBAI", "SOUTH ASIA", "Foreign investors pour $13bn into India", "DailyScope"),
-    (36, "JOHANNESBURG", "AFRICA", "New mayor Mashaba visits Hillbrow", "Mzansi Today"),
-    (37, "LIVERPOOL", "EUROPE", "Everton hold Liverpool 1-1 in derby", "Atlantic Digest"),
-    (38, "ATHENS", "NORTH AMERICA", "Georgia rout Georgia Tech 63-0", "StatMuse/ESPN"),
-    (39, "EUGENE", "NORTH AMERICA", "Washington beat Oregon 33-27 in 2OT", "StatMuse/ESPN"),
-    (40, "NFL", "NORTH AMERICA", "Patriots, 49ers win as 10 Sunday games end", "SI"),
+    (35, "MUMBAI", "SOUTHERN ASIA", "Foreign investors pour $13bn into India", "DailyScope"),
+    (36, "JOHANNESBURG", "SUB-SAHARAN AFRICA", "New mayor Mashaba visits Hillbrow", "Mzansi Today"),
+    (37, "LIVERPOOL", "NORTHERN EUROPE", "Everton hold Liverpool 1-1 in derby", "Atlantic Digest"),
+    (38, "ATHENS", "NORTHERN AMERICA", "Georgia rout Georgia Tech 63-0", "StatMuse/ESPN"),
+    (39, "EUGENE", "NORTHERN AMERICA", "Washington beat Oregon 33-27 in 2OT", "StatMuse/ESPN"),
+    (40, "NFL", "NORTHERN AMERICA", "Patriots, 49ers win as 10 Sunday games end", "SI"),
 ]
 
 PINS = [(-3.7, 40.4), (121.5, 25.0), (34.5, 31.4), (96.9, 19.6),
@@ -899,7 +903,7 @@ def draw_page(cv):
     # top strip
     cv.rect(0, 0, W, 22, DARK)
     draw_text(cv, FONTS["sansb"], 11, 12, 16, "THE WORLD IN ONE DAY", WHITE)
-    right = "40 STORIES \u00b7 7 REGIONS \u00b7 20 FIELDS \u00b7 EVERY ONE FIRST REPORTED SUNDAY 29 NOVEMBER 2026"
+    right = "40 STORIES \u00b7 11 REGIONS \u00b7 20 FIELDS \u00b7 EVERY ONE FIRST REPORTED SUNDAY 29 NOVEMBER 2026"
     draw_text(cv, FONTS["sansb"], 10, W - 12 - text_w(FONTS["sansb"], 10, right), 16, right, WHITE)
     # giant date
     draw_text(cv, FONTS["serifb"], 56, 12, 96, "Sunday ", INK)
@@ -923,16 +927,21 @@ def draw_page(cv):
         draw_text(cv, FONTS["sansb"], 26, x, 158, num, RED if i % 2 == 0 else INK)
         draw_text(cv, FONTS["sans"], 11, x, 176, cap, GREY)
     cv.line(12, 180, W - 12, 180, (200, 195, 180), 1)
-    # region chips
-    chips = [("EUROPE", 9), ("EAST ASIA", 3), ("SOUTH ASIA", 4), ("MIDDLE EAST", 7),
-             ("NORTH AMERICA", 7), ("AFRICA", 6), ("WORLD", 4)]
+    # region chips: 11 UN sub-regions. Full labels in bold at >=10px need
+    # 1191px of text alone (measured) but only 1000px fit in the bar, so
+    # chips use regular sans at 8px with 5px side padding and 3px gaps:
+    # total 997px, ending x=1009. Bar height unchanged (y 186-202).
+    chips = [("SOUTHERN EUROPE", 2), ("WESTERN EUROPE", 3), ("NORTHERN EUROPE", 2),
+             ("EASTERN EUROPE", 2), ("WESTERN ASIA", 9), ("EASTERN ASIA", 2),
+             ("SOUTHERN ASIA", 4), ("NORTHERN AMERICA", 7), ("NORTHERN AFRICA", 2),
+             ("SUB-SAHARAN AFRICA", 4), ("WORLD", 3)]
     cx = 12
     for name, n in chips:
         label = "%s %d" % (name, n)
-        w = int(text_w(FONTS["sansb"], 11, label)) + 16
+        w = int(text_w(FONTS["sans"], 8, label)) + 10
         cv.rect(cx, 186, w, 16, REGION[name])
-        draw_text(cv, FONTS["sansb"], 11, cx + 8, 198, label, WHITE)
-        cx += w + 6
+        draw_text(cv, FONTS["sans"], 8, cx + 5, 197, label, WHITE)
+        cx += w + 3
     # UTC strip
     cv.rect(0, 202, W, 20, DARK)
     utc = "THE DAY IN UTC   03:53 China launches 4 satellites  |  11:00 Swiss polls close  |  15:47 SpaceX Cygnus lifts off  |  AFTERNOON Taiwan: KMT 11, DPP 10  |  EVENING Spain counted  |  NIGHT Gaza force approved"
@@ -1018,11 +1027,12 @@ def draw_page(cv):
             break
     for (lx, ly, px, py, idx) in lab:
         lx, ly = int(round(lx)), int(round(ly))
+        pcol = REGION[STORIES[idx - 1][2]]
         if abs(lx - px) > 2 or abs(ly - py) > 2:
-            cv.circle(px, py, 3, RED)
+            cv.circle(px, py, 3, pcol)
             cv.ring(px, py, 3, 1, WHITE)
-            cv.line(px, py, lx, ly, RED, 1)
-        cv.circle(lx, ly, 9, RED)
+            cv.line(px, py, lx, ly, pcol, 1)
+        cv.circle(lx, ly, 9, pcol)
         cv.ring(lx, ly, 9, 1, WHITE)
         label = str(idx)
         tw = text_w(FONTS["sansb"], 9, label)
@@ -1036,7 +1046,7 @@ def draw_page(cv):
     cv.rect(mx, ey, mw, 2, RED)
     draw_text(cv, FONTS["sansb"], 11, mx + 8, ey + 16, "EDITOR'S CHECK", RED)
     ed = ("ONE DAY: every story above happened, or was first reported, Sunday 29 Nov 2026. "
-          "BREADTH: 40 stories \u00b7 7 regions \u00b7 20 fields. READS: clear from picture + label. "
+          "BREADTH: 40 stories \u00b7 11 regions \u00b7 20 fields. READS: clear from picture + label. "
           "FAITHFUL: as reported, no hype. CRAFT: legible at 300px.")
     draw_wrapped(cv, FONTS["sans"], 9.5, mx + 8, ey + 32, ed, INK, mw - 16, 13)
     # ALSO ON
