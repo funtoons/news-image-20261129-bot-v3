@@ -762,34 +762,34 @@ STORIES = [
      "First foreign force for Gaza, about 4,000 troops.",
      "Breitbart/AAP", "REPORTED"),
     ("MOE BYE, MYANMAR", "CONFLICT", "SOUTH ASIA", "Bombs hit a wedding",
-     "At least 21 killed, five of them children, as jets hit a wedding in Moe Bye. About 60 have died in three days of air strikes.",
+     "21 killed, five children; 60 dead in 3 days.",
      "", "AFP/BBC", "REPORTED"),
     ("JERUSALEM", "POLITICS", "MIDDLE EAST", "Netanyahu offers to step aside",
-     "Netanyahu offers rival Eisenkot the top job first in a rotation unity deal. Talks due Sunday.",
+     "Netanyahu offers Eisenkot the top job first.",
      "", "CNN/The Times", "CONFIRMED"),
     ("HORMUZ", "CONFLICT", "MIDDLE EAST", "US destroys IRGC sea drone",
-     "US forces destroy an IRGC unmanned boat in the Strait of Hormuz before it lays any mines, CENTCOM says.",
+     "US destroys IRGC boat before it lays mines.",
      "", "Breitbart/Vocemundi", "REPORTED"),
     ("KYIV", "CONFLICT", "EUROPE", "1,017 drones downed in a night",
-     "Russia says it shot down 1,017 Ukrainian drones overnight across 19 regions; strikes kill at least 4.",
+     "Downed in 19 regions; strikes kill at least 4.",
      "", "EuropeSays/Atlantic Digest", "REPORTED"),
     ("BERN", "ELECTIONS", "EUROPE", "Swiss ease arms-export rules",
-     "Swiss voters back looser arms exports to 36 partner states, 54.3% to 45.7%; direct exports to Ukraine stay banned.",
+     "Looser arms exports backed 54.3% to 45.7%.",
      "", "Reuters/LA Post", "CONFIRMED"),
     ("KAMCHATKA", "DISASTER", "EAST ASIA", "M6.7 quake shakes Kamchatka",
-     "A magnitude 6.7 quake strikes 83 km from Petropavlovsk-Kamchatsky at 191 km depth; no tsunami threat, no casualties reported.",
+     "M6.7 quake 83 km away; no tsunami threat.",
      "", "VolcanoDiscovery/Bulletin Observer", "REPORTED"),
     ("CAPE CANAVERAL", "SPACE", "NORTH AMERICA", "SpaceX flies space crops to ISS",
-     "Falcon 9 launches the Cygnus XL cargo ship to the ISS with about 11,000 lb of cargo, including the first working space-crop system.",
+     "Falcon 9 launches Cygnus XL to the ISS.",
      "", "Florida Today/Apex Wire", "CONFIRMED"),
     ("CONGO", "HEALTH", "AFRICA", "Ebola dead pass 6,000",
-     "Congo's Ebola outbreak kills 6,025 of 12,254 confirmed cases across 8 provinces \u2014 the country's deadliest ever.",
+     "Ebola kills 6,025 of 12,254 cases.",
      "", "Reuters/Health and Family", "CONFIRMED"),
     ("LONDON", "FOOTBALL", "EUROPE", "Arsenal 2-2 Man City",
-     "Arsenal twice come from behind to draw 2-2 with Man City; Timber scores in the 83rd minute and City miss a late penalty. Arsenal stay top by 6 points.",
+     "Arsenal draw 2-2 from behind twice; top by 6.",
      "", "Atlantic Digest/Newsbrief", "REPORTED"),
     ("DUBAI", "RUGBY", "WORLD", "NZ and Fiji win Dubai Sevens",
-     "New Zealand's Black Ferns beat Japan 27-0 and Fiji's men beat Argentina to win the Dubai Sevens titles.",
+     "NZ women beat Japan 27-0; Fiji men win title.",
      "", "World Rugby/Limon Leader", "CONFIRMED"),
 ]
 
@@ -814,7 +814,7 @@ ALSO_ON = [
     (30, "FIBA", "WORLD", "Five more nations reach 2027 World Cup", "Hoops Rumors"),
     (31, "GIZA", "AFRICA", "Egypt tanker fire toll rises to 34", "Wikipedia/Egypt Today"),
     (32, "FAMAGUSTA", "EUROPE", "Storm Argos floods Cyprus homes", "Cyprus News Digest"),
-    (33, "LONDON", "EUROPE", "Eurostar cancels Paris/Brussels trains", "Travel And Tour World"),
+    (33, "LONDON", "EUROPE", "Eurostar cancels Paris/Brussels", "Travel And Tour World"),
     (34, "THE HAGUE", "WORLD", "AP: ICC failed to vet judicial candidates", "AP/PBS"),
     (35, "MUMBAI", "SOUTH ASIA", "Foreign investors pour $13bn into India", "DailyScope"),
     (36, "JOHANNESBURG", "AFRICA", "New mayor Mashaba visits Hillbrow", "Mzansi Today"),
@@ -871,11 +871,11 @@ def on_land(lon, lat):
     return any(point_in_poly(lon, lat, p) for p in CONTINENTS)
 
 
-def badge(cv, x, y, text):
-    w = int(text_w(FONTS["sansb"], 8, text)) + 8
+def badge(cv, x, y, text, size=8):
+    w = int(text_w(FONTS["sansb"], size, text)) + 6
     col = (17, 122, 101) if text == "CONFIRMED" else (176, 58, 46) if text == "REPORTED" else (93, 109, 126)
-    cv.rect(x, y, w, 11, col)
-    draw_text(cv, FONTS["sansb"], 8, x + 4, y + 9, text, WHITE)
+    cv.rect(x, y, w, size + 3, col)
+    draw_text(cv, FONTS["sansb"], size, x + 3, y + size + 1, text, WHITE)
     return w
 
 
@@ -936,7 +936,7 @@ def draw_page(cv):
     # UTC strip
     cv.rect(0, 202, W, 20, DARK)
     utc = "THE DAY IN UTC   03:53 China launches 4 satellites  |  11:00 Swiss polls close  |  15:47 SpaceX Cygnus lifts off  |  AFTERNOON Taiwan: KMT 11, DPP 10  |  EVENING Spain counted  |  NIGHT Gaza force approved"
-    draw_text(cv, FONTS["sans"], 9, 12, 216, utc, WHITE)
+    draw_text(cv, FONTS["sans"], 9, 12, 214, utc, WHITE)
     # 3 big cards
     for i in range(3):
         place, beat, region, head, summ, why, src, bdg = STORIES[i]
@@ -961,14 +961,15 @@ def draw_page(cv):
         cw, ch = 196, 100
         cv.rect(x, y, cw, ch, WHITE)
         cv.rect(x, y, cw, 2, REGION[region])
-        SCENES[3 + i](cv, x + 3, y + 4, cw - 6, 42)
-        draw_text(cv, FONTS["sansb"], 9, x + 6, y + 55, "%s \u00b7 %s" % (place, beat), REGION[region])
-        draw_wrapped_max(cv, FONTS["serifb"], 11, x + 6, y + 66, head, INK, cw - 12, 2, 12)
-        draw_text(cv, FONTS["sans"], 9, x + 6, y + 89,
-                  fit_one_line(FONTS["sans"], 9, summ, cw - 70), INK)
-        draw_text(cv, FONTS["sans"], 8, x + 6, y + 100,
-                  fit_one_line(FONTS["sans"], 8, "Source: " + src, cw - 70), GREY)
-        badge(cv, x + cw - 62, y + 89, bdg)
+        SCENES[3 + i](cv, x + 3, y + 3, cw - 6, 42)
+        draw_text(cv, FONTS["sansb"], 9, x + 6, y + 51, "%s \u00b7 %s" % (place, beat), REGION[region])
+        draw_wrapped_max(cv, FONTS["serifb"], 11, x + 6, y + 62, head, INK, cw - 12, 2, 11)
+        draw_text(cv, FONTS["sans"], 8, x + 6, y + 85,
+                  fit_one_line(FONTS["sans"], 8, summ, cw - 12), INK)
+        bw = int(text_w(FONTS["sansb"], 7, bdg)) + 8
+        badge(cv, x + cw - 6 - bw, y + 88, bdg, size=7)
+        draw_text(cv, FONTS["sans"], 7, x + 6, y + 96,
+                  fit_one_line(FONTS["sans"], 7, "Source: " + src, cw - 12 - bw - 6), GREY)
     # map (left) + ALSO ON (right)
     mx, my, mw = 10, 632, 300
     draw_text(cv, FONTS["sansb"], 12, mx, 648, "WHERE IT HAPPENED \u2014 13 STORIES", INK)
@@ -986,31 +987,58 @@ def draw_page(cv):
                 cv.circle(gx + 4, gy + 4, 1, (120, 140, 160))
             gy += step
         gx += step
-    pins = {}
+    # Pin labels: repel overlapping labels so every number reads;
+    # a leader line joins a moved label to its true point.
+    lab = []
     for idx, (lon, lat) in enumerate(PINS, start=1):
         px = map_x0 + int((lon - lon0) / (lon1 - lon0) * map_w)
         py = map_y0 + int((lat0 - lat) / (lat0 - lat1) * map_h)
-        key = (px // 14, py // 14)
-        pins.setdefault(key, []).append((idx, px, py))
-    for members in pins.values():
-        idx, px, py = members[0]
-        cv.circle(px, py, 9, RED)
-        cv.ring(px, py, 9, 1, WHITE)
-        label = str(idx) if len(members) == 1 else "%d\u00b7%d" % (members[0][0], members[1][0])
+        lab.append([float(px), float(py), px, py, idx])
+    for _ in range(80):
+        moved = False
+        for a in range(len(lab)):
+            for b in range(a + 1, len(lab)):
+                dx = lab[b][0] - lab[a][0]
+                dy = lab[b][1] - lab[a][1]
+                d = (dx * dx + dy * dy) ** 0.5
+                if 0.01 < d < 23.0:
+                    push = (23.0 - d) / 2.0
+                    ux, uy = dx / d, dy / d
+                    lab[a][0] -= ux * push
+                    lab[a][1] -= uy * push
+                    lab[b][0] += ux * push
+                    lab[b][1] += uy * push
+                    moved = True
+        for L in lab:
+            L[0] += (L[2] - L[0]) * 0.05
+            L[1] += (L[3] - L[1]) * 0.05
+            L[0] = max(map_x0 + 10, min(map_x0 + map_w - 10, L[0]))
+            L[1] = max(map_y0 + 10, min(map_y0 + map_h - 10, L[1]))
+        if not moved:
+            break
+    for (lx, ly, px, py, idx) in lab:
+        lx, ly = int(round(lx)), int(round(ly))
+        if abs(lx - px) > 2 or abs(ly - py) > 2:
+            cv.circle(px, py, 3, RED)
+            cv.ring(px, py, 3, 1, WHITE)
+            cv.line(px, py, lx, ly, RED, 1)
+        cv.circle(lx, ly, 9, RED)
+        cv.ring(lx, ly, 9, 1, WHITE)
+        label = str(idx)
         tw = text_w(FONTS["sansb"], 9, label)
-        draw_text(cv, FONTS["sansb"], 9, px - tw / 2, py + 3, label, WHITE)
+        draw_text(cv, FONTS["sansb"], 9, lx - tw / 2, ly + 3, label, WHITE)
     # legend + editor's check under map
     ly = 810
     draw_wrapped(cv, FONTS["sans"], 9, mx, ly + 10,
-                 "HOW SURE: OFFICIAL = authority's own word \u00b7 CONFIRMED = two or more major outlets \u00b7 REPORTED = one outlet \u00b7 CLAIM = one side's account", GREY, mw, 12)
+                 "HOW SURE: OFFICIAL = authority's word · CONFIRMED = 2+ outlets · REPORTED = one outlet · CLAIM = one side's account", GREY, mw, 12)
     ey = 842
     cv.rect(mx, ey, mw, 86, (255, 250, 220))
     cv.rect(mx, ey, mw, 2, RED)
     draw_text(cv, FONTS["sansb"], 11, mx + 8, ey + 16, "EDITOR'S CHECK", RED)
     ed = ("ONE DAY: every story above happened, or was first reported, Sunday 29 Nov 2026. "
-          "BREADTH: 40 stories \u00b7 7 regions \u00b7 20 fields. READS: each story clear from its "
-          "picture + short label. FAITHFUL: as reported, no hype. CRAFT: legible at 300px.")
-    draw_wrapped(cv, FONTS["sans"], 10, mx + 8, ey + 32, ed, INK, mw - 16, 13)
+          "BREADTH: 40 stories \u00b7 7 regions \u00b7 20 fields. READS: clear from picture + label. "
+          "FAITHFUL: as reported, no hype. CRAFT: legible at 300px.")
+    draw_wrapped(cv, FONTS["sans"], 9.5, mx + 8, ey + 32, ed, INK, mw - 16, 13)
     # ALSO ON
     ax = 320
     draw_text(cv, FONTS["sansb"], 12, ax, 648,
@@ -1026,8 +1054,8 @@ def draw_page(cv):
         cv.rect(x, y - 9, nw + 8, 12, REGION[region])
         draw_text(cv, FONTS["sansb"], 9, x + 4, y + 1, num_s, WHITE)
         rest = "%s: %s (%s)" % (place, head, src)
-        draw_text(cv, FONTS["sans"], 9, x + nw + 12, y + 1,
-                  fit_one_line(FONTS["sans"], 9, rest, col_w - nw - 14), INK)
+        draw_text(cv, FONTS["sans"], 8.5, x + nw + 12, y + 1,
+                  fit_one_line(FONTS["sans"], 8.5, rest, col_w - nw - 14), INK)
     # DATE CHECK
     dy = 928
     cv.rect(12, dy, W - 24, 2, RED)
